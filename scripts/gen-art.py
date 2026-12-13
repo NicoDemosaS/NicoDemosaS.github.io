@@ -107,7 +107,35 @@ def cover_intro(W=1200, H=750):
     d.rectangle([x0+44, y1-70, x0+70, y1-34], fill=240)
     return dither(img.filter(ImageFilter.GaussianBlur(0.5)), 3)
 
+# ---------- capa: OSINT Instagram (3 alvos + pessoas em comum) ----------
+def cover_osint(W=1200, H=750):
+    random.seed(13)
+    base = glow(None, W, H, W*0.5, H*0.52, 400, 50)
+    img = Image.fromarray(base.astype(np.uint8)); d = ImageDraw.Draw(img)
+    alvos = [(250, 400), (950, 190), (950, 610)]
+    cx, cy = 640, 400
+    # pessoas ligadas a um ou dois alvos
+    for _ in range(70):
+        a = random.choice(alvos)
+        x = random.uniform(330, 860); y = random.uniform(90, H-90)
+        if math.hypot(x-cx, y-cy) < 120: continue
+        d.line([a, (x, y)], fill=70, width=2)
+        if random.random() < 0.3: d.line([random.choice(alvos), (x, y)], fill=60, width=2)
+        r = random.choice([6, 7, 9]); d.ellipse([x-r, y-r, x+r, y+r], fill=150)
+    # pontes: ligadas aos três
+    for k in range(5):
+        ang = k*2*math.pi/5
+        x = cx + 55*math.cos(ang); y = cy + 55*math.sin(ang)
+        for a in alvos: d.line([a, (x, y)], fill=200, width=4)
+        d.ellipse([x-14, y-14, x+14, y+14], fill=245)
+    # alvos
+    for (x, y) in alvos:
+        d.ellipse([x-62, y-62, x+62, y+62], fill=90)
+        d.ellipse([x-46, y-46, x+46, y+46], fill=250)
+    return dither(img.filter(ImageFilter.GaussianBlur(0.6)), 3)
+
 hero().save("public/hero.png")
 cover_wifi().save("public/covers/lab-wifi.png")
 cover_intro().save("public/covers/intro.png")
+cover_osint().save("public/covers/osint-instagram.png")
 print("ok")
