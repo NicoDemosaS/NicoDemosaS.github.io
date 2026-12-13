@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from './PostCard.astro';
+import { t, type Lang } from '../lib/i18n';
+import { postsFor } from '../lib/posts';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const s = t[lang];
+const posts = await postsFor(lang);
+const top = posts.slice(0, 2);
+const rest = posts.slice(2);
+---
+<Base lang={lang} overlay>
+  <section class="hero">
+    <img class="hero-img" src="/hero.png" alt="" />
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-text">
+      <h1>Nicolas Brunismann</h1>
+      <p>{s.tagline}</p>
+    </div>
+  </section>
+
+  <section class="wrap feed">
+    <div class="grid two">
+      {top.map((post) => <PostCard post={post} lang={lang} big />)}
+    </div>
+    {rest.length > 0 && (
+      <div class="grid three">
+        {rest.map((post) => <PostCard post={post} lang={lang} />)}
+      </div>
+    )}
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; height: min(78vh, 640px); min-height: 440px; display: grid; place-items: center; overflow: hidden; isolation: isolate; }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; image-rendering: pixelated; }
+  .hero-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(15,14,21,.55) 0%, rgba(15,14,21,.25) 40%, rgba(15,14,21,.6) 75%, var(--bg) 100%); }
+  .hero-text { text-align: center; padding: 0 24px; }
+  h1 { margin: 0 0 14px; font-size: clamp(38px, 7vw, 68px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; color: #fff; }
+  .hero-text p { margin: 0; color: #d9d7e2; font-size: clamp(15px, 2vw, 18px); }
+  .feed { margin-top: 10px; display: grid; gap: 24px; }
+  .grid { display: grid; gap: 24px; }
+  .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 960px) { .three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 680px) { .two, .three { grid-template-columns: 1fr; } }
+</style>

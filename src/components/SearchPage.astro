@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const s = t[lang];
+---
+<Base lang={lang} title={s.search}>
+  <section class="read head">
+  <h1 class="page-title">{s.search}</h1>
+  <form class="search" role="search" onsubmit="return false">
+    <label for="q" class="visually-hidden">{s.search}</label>
+    <input id="q" type="search" placeholder={s.searchPlaceholder} autocomplete="off" />
+  </form>
+  <p id="status" class="status" aria-live="polite"></p>
+  <ul id="results" class="results"></ul>
+  </section>
+
+  <script is:inline define:vars={{ lang, noResults: s.noResults, onlyPt: s.onlyPt, onlyEn: s.onlyEn }}>
+    const input = document.getElementById('q');
+    const out = document.getElementById('results');
+    const status = document.getElementById('status');
+    let data = [];
+    const norm = (x) => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const esc = (x) => x.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    fetch('/search.json').then((r) => r.json()).then((d) => { data = d; run(); });
+    function run() {
+      const q = norm(input.value.trim());
+      const terms = q.split(/\s+/).filter(Boolean);
+      const ownKeys = new Set(data.filter((p) => p.lang === lang && p.key).map((p) => p.key));
+      const hits = data
+        .filter((p) => p.lang === lang || !p.key || !ownKeys.has(p.key))
+        .filter((p) => !terms.length || terms.every((w) => norm(p.title + ' ' + p.description + ' ' + p.tags.join(' ') + ' ' + p.text).includes(w)));
+      out.innerHTML = hits.map((p) => `
+        <li><a href="${p.url}">${esc(p.title)}</a>${p.lang !== lang ? ` <small>(${p.lang === 'pt' ? onlyPt : onlyEn})</small>` : ''}
+        <p>${esc(p.description)}</p></li>`).join('');
+      status.textContent = terms.length && !hits.length ? noResults : '';
+    }
+    input.addEventListener('input', run);
+    input.focus();
+  </script>
+</Base>
+
+<style>
+  .head { padding-top: 56px; }
+  .search input {
+    width: 100%;
+    font: inherit;
+    font-size: 17px;
+    color: var(--text);
+    background: transparent;
+    border: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    padding: 14px 16px;
+    outline: none;
+  }
+  .search input:focus { border-color: var(--accent); }
+  .status { color: var(--muted); margin: 18px 0 0; }
+  .results { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 22px; }
+  :global(.results a) { font-weight: 800; font-size: 18px; color: #fff; }
+  :global(.results a:hover) { color: var(--accent); }
+  :global(.results small) { color: var(--muted); }
+  :global(.results p) { margin: 2px 0 0; color: var(--muted); font-size: 15.5px; }
+</style>

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from './PostCard.astro';
+import { t, type Lang } from '../lib/i18n';
+import type { Post } from '../lib/posts';
+
+interface Props { lang: Lang; tag: string; posts: Post[]; }
+const { lang, tag, posts } = Astro.props;
+const s = t[lang];
+---
+<Base lang={lang} title={`#${tag}`}>
+  <section class="wrap head">
+    <h1 class="page-title">#{tag}</h1>
+    <p class="page-sub">{s.postsTagged} {tag}: {posts.length}</p>
+    <div class="grid">{posts.map((post) => <PostCard post={post} lang={lang} />)}</div>
+  </section>
+</Base>
+<style>
+  .head { padding-top: 56px; }
+  .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+</style>

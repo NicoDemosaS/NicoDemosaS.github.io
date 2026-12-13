@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import { type Lang } from '../lib/i18n';
+import { experience, ctfs, learning } from '../lib/data';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const pt = lang === 'pt';
+---
+<Base lang={lang} title={pt ? 'Sobre' : 'About'} altUrl={pt ? '/en/about/' : '/sobre/'}>
+  <section class="read head">
+    <h1 class="page-title">{pt ? 'Sobre' : 'About'}</h1>
+    <div class="prose intro">
+      {pt ? (
+        <>
+          <p>Sou o Nicolas, estudante de Ciência da Computação na UTFPR, campus Medianeira (conclusão prevista em out/2028), no oeste do Paraná. Segurança é o fio condutor: pentest e CTF no lado ofensivo, monitoramento e análise de logs no defensivo, e desenvolvimento e infra no meio do caminho.</p>
+          <p>Fundei o ARAPUCA, o primeiro grupo de estudos de cibersegurança ofensiva e defensiva da UTFPR Medianeira, registrado como projeto de extensão. Inglês avançado.</p>
+          <p>Fora do terminal: filosofia, literatura, piano, jiu-jitsu e uma impressora 3D que vive ocupada.</p>
+        </>
+      ) : (
+        <>
+          <p>I'm Nicolas, a Computer Science student at UTFPR (Federal University of Technology, Paraná), Medianeira campus, in southern Brazil, graduating in Oct 2028. Security ties everything together: pentesting and CTFs on the offensive side, monitoring and log analysis on the defensive side, with development and infrastructure in between.</p>
+          <p>I founded ARAPUCA, the first offensive and defensive cybersecurity study group at UTFPR Medianeira, registered as an official extension project. Native Portuguese, advanced English.</p>
+          <p>Away from the terminal: philosophy, literature, piano, jiu-jitsu and a 3D printer that's always busy.</p>
+        </>
+      )}
+    </div>
+
+    <h2 class="sec">{pt ? 'Experiência' : 'Experience'}</h2>
+    <ol class="xp">
+      {experience.map((e) => (
+        <li>
+          <div class="xp-head">
+            <div><strong>{e.org}</strong><span>{e.role[lang]}</span></div>
+            {e.when[lang] && <time>{e.when[lang]}</time>}
+          </div>
+          <ul>{e.items.map((i) => <li>{i[lang]}</li>)}</ul>
+        </li>
+      ))}
+    </ol>
+
+    <h2 class="sec">CTFs</h2>
+    <ul class="ctf">
+      {ctfs.map((c) => <li><b>{c.place}</b><span>{c.name}</span></li>)}
+    </ul>
+    <p class="note">{pt ? 'Participação também no SBSeg 2025 e na Latinoware 2024.' : 'Also took part in SBSeg 2025 and Latinoware 2024.'}</p>
+
+    <h2 class="sec">{pt ? 'Estudando' : 'Learning'}</h2>
+    <ul class="learn">
+      {learning.map((l) => <li><span>{l.name}</span><em>{l.status[lang]}</em></li>)}
+    </ul>
+
+    <h2 class="sec">{pt ? 'Contato' : 'Contact'}</h2>
+    <p class="contact">
+      <a href="https://www.linkedin.com/in/nicolas-gabriel-brunismann-a888b3255">LinkedIn</a>
+      <a href="https://github.com/NicoDemosaS">GitHub</a>
+      <a href="https://tryhackme.com/p/brunismannn">TryHackMe</a>
+      <span>brunismannn@alunos.utfpr.edu.br</span>
+    </p>
+  </section>
+</Base>
+<style>
+  .head { padding-top: 56px; }
+  .intro { margin-bottom: 20px; }
+  .sec { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 700; margin: 56px 0 20px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .xp { list-style: none; padding: 0; margin: 0; display: grid; gap: 28px; }
+  .xp-head { display: flex; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; margin-bottom: 6px; }
+  .xp-head strong { display: block; color: #fff; font-size: 16.5px; }
+  .xp-head span { color: var(--accent); font-size: 14px; }
+  .xp-head time { color: var(--muted); font-size: 13.5px; white-space: nowrap; }
+  .xp ul { margin: 0; padding-left: 1.2em; color: #cfcdd8; font-size: 14.5px; line-height: 1.65; }
+  .xp ul li + li { margin-top: 4px; }
+  .ctf { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+  .ctf li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .ctf b { display: block; font-size: 30px; font-weight: 800; color: #fff; line-height: 1.1; }
+  .ctf span { font-size: 13.5px; color: var(--muted); }
+  .note { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+  .learn { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .learn li { display: flex; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; border-bottom: 1px dashed var(--line); padding-bottom: 10px; font-size: 14.5px; }
+  .learn em { font-style: normal; color: var(--muted); font-size: 13px; }
+  .contact { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; }
+  .contact a { color: var(--accent); }
+  .contact span { color: var(--muted); }
+</style>

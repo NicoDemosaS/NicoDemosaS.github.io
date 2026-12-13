@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, routes, type Lang } from '../lib/i18n';
+import { postsFor } from '../lib/posts';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const s = t[lang];
+const posts = await postsFor(lang);
+const counts = new Map<string, number>();
+posts.forEach((p) => p.data.tags.forEach((tag) => counts.set(tag, (counts.get(tag) ?? 0) + 1)));
+const tags = [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+---
+<Base lang={lang} title={s.allTags}>
+  <section class="wrap head">
+    <h1 class="page-title">{s.allTags}</h1>
+    <ul class="tags big">
+      {tags.map(([tag, n]) => <li><a class="pill" href={routes(lang).tag(tag)}>{tag} · {n}</a></li>)}
+    </ul>
+  </section>
+</Base>
+<style>
+  .head { padding-top: 56px; }
+  .big { gap: 12px; margin-top: 30px; }
+  .big :global(.pill) { font-size: 15px; padding: 6px 16px; }
+</style>

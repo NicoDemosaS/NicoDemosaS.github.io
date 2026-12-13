@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { type Lang } from '../lib/i18n';
+import { projects, statusLabel } from '../lib/data';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const pt = lang === 'pt';
+---
+<Base lang={lang} title={pt ? 'Projetos' : 'Projects'} altUrl={pt ? '/en/projects/' : '/projetos/'}>
+  <section class="wrap head">
+    <h1 class="page-title">{pt ? 'Projetos' : 'Projects'}</h1>
+    <p class="page-sub">{pt ? 'O que tá em produção tá em produção, o que tá em andamento também.' : "What's in production is in production, and what's in progress says so."}</p>
+    <div class="grid">
+      {projects.map((p) => (
+        <article class="proj">
+          <p class:list={['status', p.status]}>{statusLabel[p.status][lang]}</p>
+          <h2>{p.link ? <a href={p.link[lang]}>{p.name[lang]} →</a> : p.name[lang]}</h2>
+          <p class="desc">{p.desc[lang]}</p>
+          <p class="stack">{p.stack}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .head { padding-top: 56px; }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+  .proj { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; }
+  .proj:hover { border-color: #3a3846; }
+  .status { margin: 0 0 12px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .status.prod::before { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  .status.done::before { background: #eeeef0; }
+  .status.wip::before { background: #e8c46b; }
+  h2 { margin: 0 0 10px; font-size: 20px; line-height: 1.25; font-weight: 800; }
+  h2 a { color: #fff; }
+  h2 a:hover { color: var(--accent); }
+  .desc { margin: 0 0 18px; color: #cfcdd8; font-size: 14.5px; line-height: 1.65; flex: 1; }
+  .stack { margin: 0; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+</style>

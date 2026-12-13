@@ -1,0 +1,12 @@
+---
+import TagPage from '../../components/TagPage.astro';
+import { postsFor } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await postsFor('pt');
+  const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+  return tags.map((tag) => ({ params: { tag }, props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)) } }));
+}
+const { tag, posts } = Astro.props;
+---
+<TagPage lang="pt" tag={tag} posts={posts} />

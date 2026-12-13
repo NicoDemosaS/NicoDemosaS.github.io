@@ -1,0 +1,52 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { t, routes, fmtDate } from '../lib/i18n';
+import { slugOf, translationOf, readingTime, type Post } from '../lib/posts';
+
+interface Props { post: Post; }
+const { post } = Astro.props;
+const lang = post.data.lang;
+const s = t[lang];
+const r = routes(lang);
+const { Content } = await render(post);
+const tr = await translationOf(post);
+const trUrl = tr ? routes(tr.data.lang).post(slugOf(tr)) : undefined;
+---
+<Base lang={lang} title={post.data.title} description={post.data.description} altUrl={trUrl} overlay>
+  <header class="cover">
+    {post.data.cover && <img class="cover-img" src={post.data.cover} alt="" />}
+    <div class="cover-shade" aria-hidden="true"></div>
+    <div class="read cover-text">
+      <p class="meta">
+        <span>{readingTime(post.body)} {s.minRead}</span>
+        <time datetime={post.data.date.toISOString()}>{fmtDate(post.data.date, lang)}</time>
+        {trUrl && <a class="pill" href={trUrl} hreflang={tr!.data.lang}>{s.readIn}</a>}
+      </p>
+      <h1>{post.data.title}</h1>
+      <p class="desc">{post.data.description}</p>
+      <ul class="tags">
+        {post.data.tags.map((tag) => <li><a class="pill" href={r.tag(tag)}>{tag}</a></li>)}
+      </ul>
+    </div>
+  </header>
+
+  <article class="read prose">
+    <Content />
+  </article>
+
+  <div class="read back">
+    <a href={r.home}>← {s.backHome}</a>
+  </div>
+</Base>
+
+<style>
+  .cover { position: relative; min-height: 520px; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; margin-bottom: 56px; }
+  .cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; image-rendering: pixelated; }
+  .cover-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(15,14,21,.7) 0%, rgba(15,14,21,.5) 40%, rgba(15,14,21,.92) 80%, var(--bg) 100%); }
+  .cover-text { width: 100%; padding-top: 130px; padding-bottom: 20px; }
+  .meta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 13px; color: #cfcdd8; margin: 0 0 10px; }
+  h1 { margin: 0 0 14px; font-size: clamp(32px, 5.4vw, 50px); font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; color: #fff; }
+  .desc { margin: 0 0 18px; color: #d2d0da; }
+  .back { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+</style>
