@@ -98,6 +98,7 @@ export const projects: { name: T; status: Status; desc: T; stack: string; link?:
       en: 'Access point built from scratch to study wireless attacks, with its own DHCP/DNS, NAT and captive portal, plus scripts to bring it all up and down.',
     },
     stack: 'hostapd · dnsmasq · nftables · Flask',
+    link: { pt: '/posts/lab-wifi-captive-portal/', en: '/posts/lab-wifi-captive-portal/' },
   },
   {
     name: { pt: 'Homelab', en: 'Homelab' },
