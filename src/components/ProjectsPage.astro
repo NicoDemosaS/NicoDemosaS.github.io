@@ -12,7 +12,7 @@ const pt = lang === 'pt';
     <h1 class="page-title">{pt ? 'Projetos' : 'Projects'}</h1>
     <p class="page-sub">{pt ? 'O que tá em produção tá em produção, o que tá em andamento também.' : "What's in production is in production, and what's in progress says so."}</p>
     <div class="grid">
-      {projects.map((p) => (
+      {projects.filter((p) => !p.hidden).map((p) => (
         <article class="proj">
           <p class:list={['status', p.status]}>{statusLabel[p.status][lang]}</p>
           <h2>{p.link ? <a href={p.link[lang]}>{p.name[lang]} →</a> : p.name[lang]}</h2>

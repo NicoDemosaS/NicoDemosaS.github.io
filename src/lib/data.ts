@@ -71,10 +71,12 @@ export const statusLabel: Record<Status, T> = {
   wip: { pt: 'em andamento', en: 'in progress' },
 };
 
-export const projects: { name: T; status: Status; desc: T; stack: string; link?: T }[] = [
+// hidden: true esconde o projeto da página de Projetos (sem apagar os dados)
+export const projects: { name: T; status: Status; desc: T; stack: string; link?: T; hidden?: boolean }[] = [
   {
     name: { pt: 'ARAPUCA + plataforma de CTF', en: 'ARAPUCA + CTF platform' },
     status: 'prod',
+    hidden: true,
     desc: {
       pt: 'Fundei o primeiro grupo de estudos de cibersegurança da UTFPR Medianeira (projeto de extensão). Montei e mantenho a infraestrutura de CTF do processo seletivo, com detecção de força bruta pelos logs do Nginx e regras próprias de Fail2ban.',
       en: 'Founded the first cybersecurity study group at UTFPR Medianeira (an official extension project). Built and run the CTF infrastructure for its selection process, with brute-force detection from Nginx logs and custom Fail2ban rules.',
@@ -102,7 +104,7 @@ export const projects: { name: T; status: Status; desc: T; stack: string; link?:
   },
   {
     name: { pt: 'Homelab', en: 'Homelab' },
-    status: 'prod',
+    status: 'done',
     desc: {
       pt: 'Pi-hole como DNS da casa inteira, acesso remoto pela Tailscale (subnet router), Wake-on-LAN disparado pelo servidor e RDP no desktop.',
       en: 'Pi-hole as DNS for the whole house, remote access through Tailscale (subnet router), Wake-on-LAN triggered by the server and RDP to the desktop.',
@@ -120,7 +122,7 @@ export const projects: { name: T; status: Status; desc: T; stack: string; link?:
   },
   {
     name: { pt: 'Rastreador GPS com ESP8266', en: 'ESP8266 GPS tracker' },
-    status: 'wip',
+    status: 'done',
     desc: {
       pt: 'Lê coordenadas de um GPS NEO-6M no ESP8266 e envia por HTTP pra um servidor Django que guarda o trajeto.',
       en: 'Reads coordinates from a NEO-6M GPS on an ESP8266 and sends them over HTTP to a Django server that stores the route.',
@@ -130,6 +132,7 @@ export const projects: { name: T; status: Status; desc: T; stack: string; link?:
   {
     name: { pt: 'Irrigação automática com ESP32', en: 'Automatic plant watering with ESP32' },
     status: 'wip',
+    hidden: true,
     desc: {
       pt: 'Rega automática com ESP32, bomba d’água e peças impressas em 3D.',
       en: 'Automatic watering with an ESP32, a water pump and 3D-printed parts.',
