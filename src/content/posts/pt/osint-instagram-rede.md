@@ -9,9 +9,9 @@ tags: [osint, instagram, privacidade]
 
 Então, nessa primeira semana de dezembro, 05/06 de dezembro, teve a 307 Conference, e uma das poucas palestras que eu consegui realmente entender foi uma de digital investigation, do William Wastuba (nem sei se eu poderia mencionar ele aqui).
 
-Basicamente o tema da palestra era scraping de dados no Instagram, coisa que é muito difícil de se automatizar, mas são informações essenciais para qualquer investigação, no caso do William na parte de corrupção/TCE, não sei dizer direito.
+Basicamente o tema da palestra era scraping de dados no Instagram, coisa que é muito difícil de se automatizar, mas são informações essenciais para qualquer investigação.
 
-A ideia dele era utilizar o Tampermonkey e um script criado pelo Claude para capturar as requisições feitas pelo navegador, e o Tampermonkey filtraria elas e salvaria num JSON, com somente os dados importantes.
+A ideia dele era utilizar o Tampermonkey e um script criado por uma IA para capturar as requisições feitas pelo navegador, e o Tampermonkey filtraria elas e salvaria num JSON, com somente os dados importantes.
 
 Resumidamente, depois disso ele jogava num Google Colab, depois de capturar muitos dados, e conseguia triangular possíveis alvos e relações entre eles.
 
