@@ -7,7 +7,7 @@ cover: /covers/osint-instagram.png
 tags: [osint, instagram, privacidade]
 ---
 
-Então, nessa primeira semana de dezembro, 05/06 de dezembro, teve a 307 Conference, e uma das poucas palestras que eu consegui realmente entender foi uma de digital investigation, do William Wastuba (nem sei se eu poderia mencionar ele aqui).
+Então, nessa primeira semana de dezembro, 05/06 de dezembro, teve a 307 Conference, e uma das poucas palestras que eu consegui realmente entender foi uma de digital investigation, do William Wistuba (nem sei se eu poderia mencionar ele aqui).
 
 Basicamente o tema da palestra era scraping de dados no Instagram, coisa que é muito difícil de se automatizar, mas são informações essenciais para qualquer investigação.
 
